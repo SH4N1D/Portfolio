@@ -1,0 +1,39 @@
+{% load static %}
+<h2 class="centered-heading" data-aos="fade-down">About Me</h2>
+<div class="about-content">
+    
+    <div class="profile-pic-container" data-aos="fade-right">
+        <div class="profile-pic-inset">
+            <img src="{% static 'files/pfp.jpg' %}" alt="Shanid's Profile Picture">
+        </div>
+    </div>
+    
+    <div class="bio-container" data-aos="fade-left">
+        <p>Hello! I'm <strong>Shanid</strong>, a passionate <strong>Data Scientist</strong> and <strong>MCA student</strong>.</p>
+        <p>
+            I'm a data science enthusiast skilled in Python, Pandas, NumPy, Scikit-learn, Matplotlib, SQL, Power BI,
+            Jupyter Notebook, Google Colab, and Flask. I'm eager to apply data analysis, visualization, and machine learning to solve
+            real-world problems and support data-driven decisions.
+        </p>
+        
+        <div class="social-links" data-aos="zoom-in-up">
+            <a href="http://www.linkedin.com/in/SH4N1D" target="_blank" class="social-btn" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            
+            <a href="#" target="_blank" class="social-btn" aria-label="WhatsApp"> <i class="fab fa-whatsapp"></i>
+            </a>
+            
+            <a href="https://www.kaggle.com/sh4n1d" target="_blank" class="social-btn" aria-label="Kaggle">
+                <i class="fab fa-kaggle"></i>
+            </a>
+            
+            <a href="https://www.hackerrank.com/profile/shanidpsha" target="_blank" class="social-btn" aria-label="HackerRank">
+                <i class="fab fa-hackerrank"></i>
+            </a>
+        </div>
+        
+        <a href="{% static 'files/my_cv.pdf' %}" class="btn" download data-aos="fade-up">Download CV</a>
+    </div>
+
+</div>

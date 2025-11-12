@@ -1,0 +1,132 @@
+/* --- Projects Section Styles --- */
+
+.projects-container {
+    display: grid;
+    /* 1-column grid, 2-column on larger screens */
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+/* On medium screens and up, go to 2 columns */
+@media (min-width: 992px) {
+    .projects-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.project-card {
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+    
+    /* Neumorphic shadow */
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+    
+    display: flex;
+    flex-direction: column; /* Stack image on top of info */
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Project Image */
+.project-image-container {
+    width: 100%;
+    /* [REMOVED] Removed fixed aspect ratio (height: 0, padding-bottom) */
+    /* [REMOVED] position: relative */
+    
+    overflow: hidden; /* Still needed for border-radius */
+    
+    /* Keep the inset shadow and background */
+    background-color: var(--bg-color);
+    box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+    
+    /* Top rounded corners */
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+}
+
+.project-image {
+    /* [REMOVED] position: absolute, top, left */
+    
+    /* [THE FIX] Let the image fill the width, height will adjust */
+    width: 100%;
+    height: auto;
+    display: block; /* Removes any bottom margin */
+    
+    /* [REMOVED] object-fit is no longer needed */
+    
+    transition: transform 0.3s ease;
+    /* [NEW] Apply top radius, as container won't clip it anymore */
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.05);
+}
+
+/* Project Info (Text Content) */
+.project-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Ensures cards in a row have same height */
+}
+
+.project-info h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 15px;
+    
+    /* Gradient for the title */
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.project-info p {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex-grow: 1; /* Pushes link to the bottom */
+}
+
+/* Project Link (Button) */
+.project-link {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    align-self: flex-start; /* Aligns button to the left */
+    
+    /* Inset "pressed" button look */
+    box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+    
+    /* Gradient text */
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    
+    transition: all 0.2s ease;
+}
+
+.project-link:active {
+    /* Deeper press */
+    box-shadow: inset 6px 6px 12px var(--shadow-dark),
+                inset -6px -6px 12px var(--shadow-light);
+}

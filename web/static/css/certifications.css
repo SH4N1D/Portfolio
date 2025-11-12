@@ -1,0 +1,156 @@
+/* --- Certification Filter --- */
+.cert-filter-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px; /* Increased space below the buttons */
+    
+    /* Neumorphic container for the buttons */
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+}
+
+.cert-filter-btn {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    border-radius: 12px; /* Slightly rounder */
+    background-color: var(--bg-color);
+    
+    /* Outset shadow for a "pill" look */
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
+    
+    /* Gradient text */
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    
+    transition: all 0.2s ease;
+}
+
+.cert-filter-btn:hover {
+    transform: translateY(-2px); /* Lift on hover */
+}
+
+.cert-filter-btn:active {
+    /* "Pressed" effect */
+    transform: translateY(0);
+    box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+}
+
+
+/* --- Certifications Section Styles --- */
+.certifications-container {
+    display: grid;
+    /* [THE FIX] This creates columns with a specific size,
+       preventing them from stretching to 1fr. */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 350px));
+    
+    gap: 25px;
+    align-items: start;
+    
+    /* [THE FIX] This centers the cards when they don't fill the row,
+       which is perfect for a single card. */
+    justify-content: center;
+}
+
+.cert-card {
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-5px);
+}
+
+/* [UPDATED] Styles for the certificate image container */
+.cert-image-container {
+    width: 100%; 
+    height: 220px; 
+    position: relative; 
+    
+    overflow: hidden; 
+    border-radius: var(--border-radius); 
+    margin-bottom: 20px;
+    
+    background-color: var(--bg-color);
+    box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+    
+    /* [NEW] Use flex to center the contained image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cert-image {
+    width: 100%; 
+    height: 100%; 
+    display: block; 
+    
+    /* [THE FIX] This shows the full image, no cropping */
+    object-fit: contain; 
+    
+    /* [NEW] Ensure image doesn't scale *up* */
+    max-width: 100%;
+    max-height: 100%;
+    
+    transition: transform 0.3s ease;
+}
+
+.cert-card:hover .cert-image {
+    transform: scale(1.05);
+}
+
+.cert-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 5px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.cert-card p {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    flex-grow: 1;
+}
+
+.cert-link {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    transition: all 0.2s ease;
+}
+
+.cert-link:hover {
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: scale(1.05);
+}

@@ -1,0 +1,95 @@
+/* --- Skills Section Styles --- */
+
+.skills-container {
+    display: grid;
+    /* [UPDATED] This will create 1, 2, or 3 columns and center them */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    justify-content: center; /* Center the grid items */
+}
+
+/* [NEW] Limit to 3 columns on large screens */
+@media (min-width: 1000px) {
+    .skills-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+.skill-category {
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+    padding: 20px 25px; /* Added more padding */
+    
+    /* Neumorphic shadow for the category card */
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
+    
+    transition: all 0.3s ease;
+}
+
+/* Add a slight "lift" on hover for the category card */
+.skill-category:hover {
+    transform: translateY(-5px);
+}
+
+.skill-category h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    
+    /* Gradient for category titles */
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    /* [NEW] Align emoji and text */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill-tag {
+    /* [UPDATED] Align icon and text */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Space between icon and text */
+
+    background-color: var(--bg-color);
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-color); /* Ensure text color is set */
+    
+    /* Neumorphic "pill" shadow */
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
+    
+    /* [NEW] Hover/Active effects */
+    cursor: default; /* Change to 'pointer' if they link somewhere */
+    transition: all 0.2s ease;
+}
+
+.skill-tag i {
+    /* [NEW] Apply gradient to the skill icons */
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.1em; /* Make icons slightly larger */
+}
+
+/* [NEW] "Pressed" effect on click/tap */
+.skill-tag:active {
+    box-shadow: inset 3px 3px 6px var(--shadow-dark),
+                inset -3px -3px 6px var(--shadow-light);
+}

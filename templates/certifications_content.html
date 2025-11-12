@@ -1,0 +1,38 @@
+{% load static %}
+<h2 class="centered-heading" data-aos="fade-down">Certifications</h2>
+
+<div data-aos="fade-up">
+    <nav class="cert-filter-nav">
+        <a href="{% url 'main-view' %}#certifications" class="cert-filter-btn">All</a>
+        <a href="?type=COURSE#certifications" class="cert-filter-btn">Courses</a>
+        <a href="?type=SKILL#certifications" class="cert-filter-btn">Skills</a>
+        <a href="?type=WORKSHOP#certifications" class="cert-filter-btn">Workshops</a>
+    </nav>
+</div>
+
+<div class="certifications-container" data-aos="fade-up" data-aos-delay="200">
+
+    {% for cert in certificates %}
+    <div class="cert-card">
+        {% if cert.image %}
+        <div class="cert-image-container">
+            <img src="{{ cert.image.url }}" alt="{{ cert.title }} Certificate" class="cert-image">
+        </div>
+        {% endif %}
+
+        <h3>{{ cert.title }}</h3>
+        <p>Issued by: <strong>{{ cert.issued_by }}</strong></p>
+        
+        {% if cert.credential_link %}
+        <a href="{{ cert.credential_link }}" class="cert-link" target="_blank">
+            View Credential <i class="fas fa-external-link-alt"></i>
+        </a>
+        {% endif %}
+    </div>
+    {% endfor %}
+    
+    {% if not certificates %}
+        <p style="text-align: center;">No certificates match this filter.</p>
+    {% endif %}
+
+</div>

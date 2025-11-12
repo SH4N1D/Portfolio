@@ -1,0 +1,92 @@
+/* --- About Section Styles --- */
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap; /* Allows stacking on mobile */
+}
+
+.profile-pic-container {
+    flex-basis: 250px; /* Set a base size */
+    flex-shrink: 0;
+    margin: 0 auto; /* Center on mobile */
+}
+
+.profile-pic-inset {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%; /* Circular frame */
+    padding: 10px;
+    background-color: var(--bg-color);
+    box-shadow: inset 8px 8px 16px var(--shadow-dark),
+                inset -8px -8px 16px var(--shadow-light);
+}
+
+.profile-pic-inset img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover; /* Prevents image from stretching */
+}
+
+.bio-container {
+    flex-basis: 300px; /* Minimum width before wrapping */
+    flex-grow: 1; /* Allows it to take remaining space */
+}
+
+.bio-container p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Social Links Styling */
+.social-links {
+    display: flex;
+    flex-wrap: wrap; /* Allows icons to wrap */
+    justify-content: center; /* Centers the icons */
+    gap: 20px; /* Space between icons */
+    
+    /* This maintains the spacing */
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+/* Neumorphic Icon Button Style */
+.social-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-decoration: none; /* Remove link underline */
+    
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+    transition: all 0.3s ease;
+    
+    /* Apply gradient to icons */
+    background-image: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.social-btn:active {
+    box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+}
+
+
+/* --- Responsive (Mobile) --- */
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column; /* Stack vertically on mobile */
+        text-align: center;
+    }
+}

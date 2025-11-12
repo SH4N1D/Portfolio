@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'css/skills.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'css/education.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/certifications.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'css/projects.css' %}">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            
+            <div class="hamburger" id="hamburger-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#certifications" class="nav-link">Certifications</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                </nav>
+
+            <div class="theme-toggle-btn" id="theme-toggle">
+                <i class="fas fa-moon" id="theme-icon-moon"></i>
+                <i class="fas fa-sun" id="theme-icon-sun"></i>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="home" class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-left" data-aos="fade-right">
+                    <h1>Shanid P</h1>
+                    <p>Data Scientist</p>
+                </div>
+                <div class="hero-right" data-aos="fade-left">
+                    <h2>Data/Coding</h2>
+                    <p>MACHINE LEARNING, DEEP LEARNING, NATURAL LANGUAGE PROCESSING, DATA ANALYSIS, AND OTHERS</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="card-flat">
+            {% include 'about_content.html' %}
+        </section>
+
+        <section id="skills" class="card-inset">
+            {% include 'skills_content.html' %}
+        </section>
+
+        <section id="education" class="card-flat">
+            {% include 'education_content.html' %}
+        </section>
+
+        <section id="certifications" class="card-inset">
+            {% include 'certifications_content.html' %}
+        </section>
+
+        <section id="projects" class="card-flat"> 
+             {% include 'projects_content.html' %}
+        </section>
+        
+    </main>
+    
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000, // global duration
+            once: true // whether animation should happen only once - while scrolling down
+        });
+    </script>
+</body>
+</html>
